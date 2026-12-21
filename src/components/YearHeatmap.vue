@@ -3,12 +3,13 @@ import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import type { ApexOptions } from 'apexcharts';
 import ApexChart from 'vue3-apexcharts';
 import { useUiStore } from '@/stores/ui';
+import { useSettingsStore } from '@/stores/settings';
 import { processCalendarData } from '@/services/HeatmapHandler';
 import type SpotifyModel from '@/models/SpotifyModel';
 import type { HeatmapSeries } from '@/types/DataManipulation';
 import { useI18n } from 'vue-i18n';
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
 const props = defineProps<{
   year: number,
@@ -16,6 +17,7 @@ const props = defineProps<{
 }>();
 
 const uiStore = useUiStore();
+const settingsStore = useSettingsStore();
 const series = ref<HeatmapSeries[]>([]);
 const windowWidth = ref(window.innerWidth);
 
@@ -105,11 +107,16 @@ const chartOptions = computed<ApexOptions>(() => ({
 }));
 
 watch(
-  () => [props.year, props.streams],
+  () => [props.year, props.streams, settingsStore.timezone, locale?.value],
   async () => {
     try {
       uiStore.loading = true;
-      const { weekSeries } = await processCalendarData(props.year, props.streams);
+      const { weekSeries } = await processCalendarData(
+        props.year,
+        props.streams,
+        settingsStore.timezone,
+        locale?.value
+      );
       series.value = weekSeries;
     } catch (error) {
       console.error(error);

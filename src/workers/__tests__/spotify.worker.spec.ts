@@ -43,7 +43,8 @@ describe('spotify.worker.ts', () => {
       expect(result.actionsPerYear).toHaveLength(1)
       expect(result.artistsMostListened['2023'][0]).toEqual({
         artist: 'Artist A',
-        timesPlayed: 1
+        timesPlayed: 1,
+        msPlayed: 40000
       })
     })
 
@@ -680,6 +681,95 @@ describe('spotify.worker.ts', () => {
 
       const result = (self.postMessage as any).mock.calls[0][0]
       expect(result.actionsPerYear.some(([year]: [string]) => year === '1970')).toBe(true)
+    })
+  })
+
+  describe('Extended Metrics (Albums, Podcasts, Summary, Monthly, Habits)', () => {
+    it('should compute albums, podcasts, streak, monthly breakdown, and listening habits', async () => {
+      await runWorker({
+        data: [
+          {
+            ts: '2024-03-01T10:00:00Z',
+            ms_played: 180000,
+            master_metadata_album_artist_name: 'Artist X',
+            master_metadata_track_name: 'Song 1',
+            master_metadata_album_name: 'Album One',
+            shuffle: true,
+            offline: false,
+            incognito_mode: false,
+            reason_end: 'trackdone',
+            conn_country: 'BR',
+          },
+          {
+            ts: '2024-03-02T11:00:00Z',
+            ms_played: 120000,
+            master_metadata_album_artist_name: 'Artist X',
+            master_metadata_track_name: 'Song 2',
+            master_metadata_album_name: 'Album One',
+            shuffle: false,
+            offline: true,
+            incognito_mode: true,
+            reason_end: 'trackdone',
+            conn_country: 'BR',
+          },
+          {
+            ts: '2024-03-03T12:00:00Z',
+            ms_played: 600000,
+            episode_show_name: 'Tech Podcast',
+            episode_name: 'Ep 1',
+            spotify_episode_uri: 'spotify:episode:123',
+            shuffle: false,
+            offline: false,
+            incognito_mode: false,
+            reason_end: 'fwdbtn',
+            conn_country: 'US',
+          },
+        ],
+        topArtistsQty: 5,
+        topSongsQtd: 10,
+        minStreamDuration: 30,
+        timezone: 'UTC',
+      })
+
+      const result = (self.postMessage as any).mock.calls[0][0]
+
+      expect(result.albumsMostListened['2024'][0]).toEqual({
+        album: 'Album One',
+        artist: 'Artist X',
+        timesPlayed: 2,
+        msPlayed: 300000,
+      })
+
+      expect(result.podcastsMostListened['2024'][0]).toEqual({
+        show: 'Tech Podcast',
+        timesPlayed: 1,
+        msPlayed: 600000,
+      })
+
+      expect(result.yearSummaries['2024']).toMatchObject({
+        totalStreams: 3,
+        totalMs: 900000,
+        uniqueArtists: 1,
+        uniqueTracks: 2,
+        uniqueAlbums: 1,
+        activeDays: 3,
+        longestStreak: 3,
+      })
+
+      expect(result.monthlyBreakdown['2024'][2]).toEqual({
+        month: 2,
+        streams: 3,
+        msPlayed: 900000,
+      })
+
+      expect(result.listeningHabits['2024']).toMatchObject({
+        shuffleRate: 33,
+        offlineRate: 33,
+        incognitoCount: 1,
+        completionRate: 67,
+        podcastStreams: 1,
+        podcastMs: 600000,
+      })
     })
   })
 })

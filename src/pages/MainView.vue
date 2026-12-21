@@ -4,6 +4,7 @@ import { useSpotifyStore } from '@/stores/spotify';
 import { useUiStore } from '@/stores/ui';
 import type SpotifyModel from '@/models/SpotifyModel';
 import FileUpload from '../components/FileUpload.vue';
+import { generateDemoSpotifyData } from '@/services/DemoDataGenerator';
 import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
@@ -15,6 +16,10 @@ const handleFileChange = (json: SpotifyModel[]) => {
     uiStore.loading = true;
     spotifyStore.data = json;
     router.push({ name: 'Dashboard' });
+};
+
+const loadDemoData = () => {
+    handleFileChange(generateDemoSpotifyData());
 };
 </script>
 
@@ -36,6 +41,10 @@ const handleFileChange = (json: SpotifyModel[]) => {
             <div class="content-constraint">
                 <div class="upload-wrapper">
                     <FileUpload @handle-change="handleFileChange" width="100%" />
+                    <button type="button" class="demo-btn" @click="loadDemoData">
+                        <iconify-icon icon="mdi:sparkles" width="18" height="18" />
+                        <span>{{ t('home.demo_btn') }}</span>
+                    </button>
                 </div>
             </div>
         </section>
@@ -155,9 +164,32 @@ const handleFileChange = (json: SpotifyModel[]) => {
     width: 100%;
     max-width: 500px;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
     position: relative;
     z-index: 10;
+}
+
+.demo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid $borderColor;
+    background-color: $secondaryBackground;
+    color: $primaryTypograhyColor;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+
+    &:hover {
+        border-color: $contrastColor;
+        color: $contrastColorHover;
+        transform: translateY(-1px);
+    }
 }
 
 @keyframes liquidMove {

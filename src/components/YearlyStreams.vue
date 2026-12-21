@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import VueApexCharts from 'vue3-apexcharts'
 import type { ApexOptions } from 'apexcharts'
 import type { YearData } from '@/types/DataManipulation'
 import { useI18n } from 'vue-i18n'
+import { formatHoursDecimal, formatNumber } from '@/utils/formatters'
 
 defineOptions({
   name: 'YearStatsChart',
@@ -13,8 +14,10 @@ const props = defineProps<{
   data: YearData[]
 }>()
 
-const { t } = useI18n()
-const numberFormatter = new Intl.NumberFormat('pt-BR')
+const { t, locale } = useI18n()
+const currentLocale = computed(() => locale?.value ?? 'pt')
+const metricMode = ref<'streams' | 'hours'>('streams')
+const hasHoursData = computed(() => props.data.some((d) => (d.totalMs ?? 0) > 0))
 
 const chartHeight = computed(() => {
   const minHeight = 350
@@ -25,8 +28,10 @@ const chartHeight = computed(() => {
 
 const series = computed(() => [
   {
-    name: t('year_stats.total_streams'),
-    data: props.data.map((d) => d.total),
+    name: metricMode.value === 'streams' ? t('year_stats.total_streams') : t('monthly_chart.hours'),
+    data: props.data.map((d) =>
+      metricMode.value === 'streams' ? d.total : formatHoursDecimal(d.totalMs ?? 0)
+    ),
   },
 ])
 
@@ -67,7 +72,8 @@ const chartOptions = computed<ApexOptions>(() => ({
       fontSize: '12px',
       fontWeight: 600,
     },
-    formatter: (val: number) => numberFormatter.format(val),
+    formatter: (val: number) =>
+      metricMode.value === 'streams' ? formatNumber(val, currentLocale.value) : `${val}h`,
     offsetX: 0,
     dropShadow: { enabled: false },
   },
@@ -83,7 +89,10 @@ const chartOptions = computed<ApexOptions>(() => ({
         colors: '#a1a1aa',
         fontSize: '12px',
       },
-      formatter: (val: string) => numberFormatter.format(Number(val)),
+      formatter: (val: string) =>
+        metricMode.value === 'streams'
+          ? formatNumber(Number(val), currentLocale.value)
+          : `${val}h`,
     },
     axisBorder: { show: false },
     axisTicks: { show: false },
@@ -131,7 +140,10 @@ const chartOptions = computed<ApexOptions>(() => ({
   tooltip: {
     theme: 'dark',
     y: {
-      formatter: (val: number) => `${numberFormatter.format(val)} ${t('year_stats.tooltip_suffix')}`,
+      formatter: (val: number) =>
+        metricMode.value === 'streams'
+          ? `${formatNumber(val, currentLocale.value)} ${t('year_stats.tooltip_suffix')}`
+          : `${val}h`,
     },
     marker: { show: false },
     style: {
@@ -146,6 +158,26 @@ const chartOptions = computed<ApexOptions>(() => ({
 
 <template>
   <div class="chart-card">
+    <div v-if="hasHoursData && data.length > 0" class="chart-toolbar">
+      <div class="mode-toggle" role="group">
+        <button
+          type="button"
+          class="toggle-btn"
+          :class="{ active: metricMode === 'streams' }"
+          @click="metricMode = 'streams'"
+        >
+          {{ t('monthly_chart.streams') }}
+        </button>
+        <button
+          type="button"
+          class="toggle-btn"
+          :class="{ active: metricMode === 'hours' }"
+          @click="metricMode = 'hours'"
+        >
+          {{ t('monthly_chart.hours') }}
+        </button>
+      </div>
+    </div>
     <div v-if="data.length > 0" class="chart-wrapper">
       <VueApexCharts
         type="bar"
@@ -183,6 +215,38 @@ const chartOptions = computed<ApexOptions>(() => ({
   :deep(.apexcharts-tooltip) {
     z-index: 9999;
     overflow: visible;
+  }
+}
+
+.chart-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 4px;
+}
+
+.mode-toggle {
+  display: inline-flex;
+  background-color: $primaryBackground;
+  border: 1px solid $borderColor;
+  border-radius: 8px;
+  padding: 3px;
+  gap: 4px;
+}
+
+.toggle-btn {
+  border: none;
+  background: transparent;
+  color: $secondaryTypograhyColor;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &.active {
+    background-color: $contrastColor;
+    color: #020617;
   }
 }
 

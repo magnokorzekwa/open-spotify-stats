@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import VueApexCharts from 'vue3-apexcharts'
 import type { ApexOptions } from 'apexcharts'
 import { useI18n } from 'vue-i18n'
+import { formatNumber } from '@/utils/formatters'
 
 defineOptions({
   name: 'YearMostListenedHours',
@@ -12,7 +13,25 @@ const props = defineProps<{
   hoursData: number[]
 }>()
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+
+const peakHour = computed(() => {
+  if (!props.hoursData || props.hoursData.length === 0) return null
+  let maxIdx = 0
+  let maxVal = 0
+  for (let i = 0; i < props.hoursData.length; i++) {
+    const val = props.hoursData[i] ?? 0
+    if (val > maxVal) {
+      maxVal = val
+      maxIdx = i
+    }
+  }
+  if (maxVal === 0) return null
+  return {
+    hour: `${String(maxIdx).padStart(2, '0')}h`,
+    count: maxVal,
+  }
+})
 
 const chartLabels = Array.from({ length: 24 }, (_, i) => `${i.toString().padStart(2, '0')}h`)
 
@@ -133,6 +152,9 @@ const chartOptions = computed<ApexOptions>(() => ({
   <div class="clock-card">
     <div class="chart-title">
         <h1>{{ t('biological_clock.title') }}</h1>
+        <span v-if="peakHour" class="peak-badge">
+          {{ t('biological_clock.peak', { hour: peakHour.hour, count: formatNumber(peakHour.count, locale) }) }}
+        </span>
     </div>
     <div class="chart-wrapper">
       <VueApexCharts
@@ -164,6 +186,21 @@ const chartOptions = computed<ApexOptions>(() => ({
 
 .chart-title{
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.peak-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(30, 215, 96, 0.14);
+    border: 1px solid rgba(30, 215, 96, 0.35);
+    color: #4ade80;
+    font-size: 0.85rem;
+    font-weight: 600;
 }
 
 .chart-wrapper {

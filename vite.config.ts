@@ -10,7 +10,13 @@ const HOSTNAME = 'https://oss.korzekwa.com.br'
 
 export default defineConfig({
   plugins: [
-    vue(),
+    vue({
+      template: {
+        compilerOptions: {
+          isCustomElement: (tag) => tag === 'iconify-icon',
+        },
+      },
+    }),
     vueDevTools(),
     vuetify({ autoImport: true }),
     Sitemap({
@@ -25,6 +31,16 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))
+    },
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          apexcharts: ['apexcharts', 'vue3-apexcharts'],
+          vuetify: ['vuetify'],
+        },
+      },
     },
   },
 })

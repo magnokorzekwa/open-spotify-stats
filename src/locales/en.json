@@ -11,7 +11,11 @@
     "save": "Save Changes"
   },
   "dashboard": {
-    "welcome": "Welcome to your stats"
+    "welcome": "Welcome to your stats",
+    "filter_all": "All",
+    "filter_music": "Music Only",
+    "filter_podcasts": "Podcasts Only",
+    "all_time": "All-Time"
   },
   "upload": {
     "title": "Upload your file",
@@ -25,7 +29,8 @@
     "title": "Fun Stats",
     "hated_artist": {
       "title": "Hard pass!",
-      "description": "{count} skips in less than {limit} seconds this year"
+      "description": "{count} skips in less than {limit} seconds this year",
+      "empty": "Zero skips recorded this year!"
     },
     "day_night": {
       "phrase": "Music is always a vibe, no matter the hour!",
@@ -51,6 +56,18 @@
         "phrase": "Desktop enthusiast",
         "name": "computer"
       },
+      "web": {
+        "phrase": "Always a tab open",
+        "name": "web player"
+      },
+      "tv": {
+        "phrase": "Filling the living room",
+        "name": "TV / Cast"
+      },
+      "other": {
+        "phrase": "Music everywhere",
+        "name": "another device"
+      },
       "preference": "You listen to music most when you're on your {device}"
     }
   },
@@ -67,6 +84,7 @@
   "top_songs": {
     "title": "Top 10 Most Streamed Songs",
     "streams": "Streams",
+    "plays_label": "plays",
     "count": "Total streams: {count}",
     "empty": "No records found."
   },
@@ -79,13 +97,82 @@
   "biological_clock": {
     "title": "Musical Biological Clock",
     "streams": "Streams",
-    "plays": "plays"
+    "plays": "plays",
+    "peak": "Peak hour: {hour} ({count} plays)"
   },
   "top_artists": {
     "title": "Top 5 Most Streamed Artists",
     "rank_one": "Rank #1",
+    "plays_label": "plays",
     "streams_count": "Total streams: {count}",
     "empty": "No records found."
+  },
+  "year_summary": {
+    "total_time": "Total Time Listened",
+    "active_days": "{count} active days this year",
+    "total_streams": "Total Streams",
+    "avg_per_day": "Avg {avg} plays/active day",
+    "unique_artists": "Unique Artists",
+    "unique_tracks_sub": "{tracks} different tracks",
+    "longest_streak": "Longest Streak",
+    "streak_days": "{count} days",
+    "record_day": "Record: {date} ({count} plays)"
+  },
+  "monthly_chart": {
+    "title": "Monthly Breakdown",
+    "streams": "Streams",
+    "hours": "Hours"
+  },
+  "top_albums": {
+    "title": "Top 5 Most Streamed Albums",
+    "plays": "plays"
+  },
+  "listening_habits": {
+    "title": "Listening Habits",
+    "shuffle_rate": "Played on shuffle",
+    "completion_rate": "Tracks played to completion",
+    "offline_rate": "Offline playback",
+    "incognito_streams": "Private sessions",
+    "top_podcasts": "Top Podcasts",
+    "countries": "Detected countries"
+  },
+  "share_story": {
+    "button": "Share Story",
+    "modal_title": "Your {year} Recap",
+    "preview_alt": "Story preview",
+    "download": "Download PNG",
+    "share_native": "Share",
+    "theme_label": "Theme",
+    "themes": {
+      "spotify": "Spotify Neon",
+      "cosmic": "Cosmic Purple",
+      "sunset": "Sunset",
+      "minimal": "Minimal"
+    },
+    "format_label": "Format",
+    "block_label": "2nd Block",
+    "block_songs": "Top Songs",
+    "block_albums": "Top Albums",
+    "show_criteria": "Show criteria in footer"
+  },
+  "search_stats": {
+    "placeholder": "Search artist, song, or podcast (min. 2 chars)...",
+    "empty": "No streams found for this search.",
+    "total_plays": "Total Plays",
+    "total_time": "Time Listened",
+    "first_play": "First played",
+    "last_play": "Last played"
+  },
+  "year_comparison": {
+    "title": "Year-over-Year Comparison",
+    "year_a": "Year A",
+    "year_b": "Year B",
+    "streams": "Streams",
+    "time": "Time Listened",
+    "artists": "Unique Artists",
+    "streak": "Best Streak",
+    "top_artist": "#1 Artist",
+    "top_song": "#1 Song"
   },
   "about": {
     "title": "About the Project",
@@ -140,6 +227,7 @@
     }
   },
   "home": {
+    "demo_btn": "Try with sample data",
     "hero": {
       "title": "Turn your data into clear, accessible insights.",
       "subtitle": "Configure, analyze, and share only when and with whom you want.",

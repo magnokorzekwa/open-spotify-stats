@@ -13,8 +13,13 @@ self.onmessage = async (e: MessageEvent<File[]>) => {
             result.push(...json)
         }
 
+        const parseTs = (ts: string): number => {
+            const num = Number(ts)
+            return Number.isNaN(num) ? Date.parse(ts) : num
+        }
+
         result.sort(
-            (a, b) => Number(a.ts) - Number(b.ts)
+            (a, b) => parseTs(a.ts) - parseTs(b.ts)
         )
 
         self.postMessage(result)

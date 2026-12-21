@@ -30,19 +30,43 @@ const currentPeriod = computed(() => {
 });
 
 const currentPlatform = computed(() => {
-  if (props.mostUsedPlatform === 'desktop') {
+  const platform = props.mostUsedPlatform
+  if (platform === 'desktop') {
     return {
       phrase: t('curious_stats.platform.desktop.phrase'),
       name: t('curious_stats.platform.desktop.name'),
-      icon: "jam:computer"
-    };
+      icon: 'jam:computer'
+    }
+  }
+  if (platform === 'web') {
+    return {
+      phrase: t('curious_stats.platform.web.phrase'),
+      name: t('curious_stats.platform.web.name'),
+      icon: 'mdi:web'
+    }
+  }
+  if (platform === 'tv') {
+    return {
+      phrase: t('curious_stats.platform.tv.phrase'),
+      name: t('curious_stats.platform.tv.name'),
+      icon: 'mdi:television'
+    }
+  }
+  if (platform === 'other') {
+    return {
+      phrase: t('curious_stats.platform.other.phrase'),
+      name: t('curious_stats.platform.other.name'),
+      icon: 'mdi:speaker-wireless'
+    }
   }
   return {
     phrase: t('curious_stats.platform.default_phrase'),
     name: t('curious_stats.platform.default_name'),
-    icon: "jam:phone"
-  };
-});
+    icon: 'jam:phone'
+  }
+})
+
+const hasSkipped = computed(() => (props.mostSkipped?.mostSkippedCount ?? 0) > 0)
 </script>
 
 <template>
@@ -58,8 +82,13 @@ const currentPlatform = computed(() => {
         </div>
         <div class="content">
           <h1>{{ t('curious_stats.hated_artist.title') }}</h1>
-          <h2>{{ props.mostSkipped.mostSkippedArtist }} - {{ props.mostSkipped.mostSkippedTrack }}</h2>
-          <h4>{{ t('curious_stats.hated_artist.description', { count: props.mostSkipped.mostSkippedCount, limit: settingsStore.minStreamDuration }) }}</h4>
+          <template v-if="hasSkipped">
+            <h2>{{ props.mostSkipped.mostSkippedArtist }} - {{ props.mostSkipped.mostSkippedTrack }}</h2>
+            <h4>{{ t('curious_stats.hated_artist.description', { count: props.mostSkipped.mostSkippedCount, limit: settingsStore.minStreamDuration }) }}</h4>
+          </template>
+          <template v-else>
+            <h4>{{ t('curious_stats.hated_artist.empty') }}</h4>
+          </template>
         </div>
       </article>
 
@@ -210,7 +239,7 @@ const currentPlatform = computed(() => {
 
 .day-night-person {
   &::before {
-    background-color: color.scale(yellow, $lightness: -15%);
+    background: linear-gradient(135deg, #b45309, #d97706);
     transform: translateX(100%);
   }
 

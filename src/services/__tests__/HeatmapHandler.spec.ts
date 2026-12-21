@@ -33,7 +33,9 @@ describe('HeatmapHandler Service', () => {
 
         const expectedWorkerPayload = {
             year,
-            streams: streams.map(s => new Date(s.ts))
+            streams: streams.map(s => s.ts),
+            timezone: undefined,
+            locale: undefined,
         };
 
         const mockWorkerResponse = [{ name: 'Jan', data: [] }];

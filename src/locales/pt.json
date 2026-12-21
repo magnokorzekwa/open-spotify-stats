@@ -11,7 +11,11 @@
     "save": "Salvar Alterações"
   },
   "dashboard": {
-    "welcome": "Bem-vindo às suas estatísticas"
+    "welcome": "Bem-vindo às suas estatísticas",
+    "filter_all": "Tudo",
+    "filter_music": "Só Músicas",
+    "filter_podcasts": "Só Podcasts",
+    "all_time": "Todos os Anos"
   },
   "upload": {
     "title": "Envie seu arquivo",
@@ -25,7 +29,8 @@
     "title": "Estatísticas curiosas",
     "hated_artist": {
       "title": "Aff, pula esse cara!",
-      "description": "{count} \"Skips\" em menos de {limit} segundos no ano"
+      "description": "{count} \"Skips\" em menos de {limit} segundos no ano",
+      "empty": "Nenhum skip registrado neste ano!"
     },
     "day_night": {
       "phrase": "Música é sempre bem-vinda, não importa a hora!",
@@ -51,6 +56,18 @@
         "phrase": "Entusiasta de computador",
         "name": "computador"
       },
+      "web": {
+        "phrase": "Sempre com uma aba aberta",
+        "name": "navegador web"
+      },
+      "tv": {
+        "phrase": "Som na sala inteira",
+        "name": "TV / Chromecast"
+      },
+      "other": {
+        "phrase": "Música em todo lugar",
+        "name": "outro dispositivo"
+      },
       "preference": "Você mais escuta música quando está no {device}"
     }
   },
@@ -67,6 +84,7 @@
   "top_songs": {
     "title": "Top 10 músicas mais escutadas",
     "streams": "Streams",
+    "plays_label": "plays",
     "count": "Streams realizados: {count}",
     "empty": "Nenhum registro encontrado."
   },
@@ -79,13 +97,82 @@
   "biological_clock": {
     "title": "Relógio Biológico Musical",
     "streams": "Streams",
-    "plays": "reproduções"
+    "plays": "reproduções",
+    "peak": "Horário de pico: {hour} ({count} plays)"
   },
   "top_artists": {
     "title": "Top 5 artistas mais escutados",
     "rank_one": "Top 1",
+    "plays_label": "plays",
     "streams_count": "Streams realizados: {count}",
     "empty": "Nenhum registro encontrado."
+  },
+  "year_summary": {
+    "total_time": "Tempo Total Ouvido",
+    "active_days": "{count} dias ativos no ano",
+    "total_streams": "Total de Streams",
+    "avg_per_day": "Média de {avg} plays/dia ativo",
+    "unique_artists": "Artistas Únicos",
+    "unique_tracks_sub": "{tracks} músicas diferentes",
+    "longest_streak": "Maior Sequência",
+    "streak_days": "{count} dias",
+    "record_day": "Recorde: {date} ({count} plays)"
+  },
+  "monthly_chart": {
+    "title": "Evolução Mensal",
+    "streams": "Streams",
+    "hours": "Horas"
+  },
+  "top_albums": {
+    "title": "Top 5 álbuns mais escutados",
+    "plays": "plays"
+  },
+  "listening_habits": {
+    "title": "Hábitos de Reprodução",
+    "shuffle_rate": "Em modo aleatório (Shuffle)",
+    "completion_rate": "Faixas ouvidas até o fim",
+    "offline_rate": "Reproduções offline",
+    "incognito_streams": "Sessões em modo anônimo",
+    "top_podcasts": "Top Podcasts",
+    "countries": "Países detectados"
+  },
+  "share_story": {
+    "button": "Compartilhar Story",
+    "modal_title": "Seu Resumo {year}",
+    "preview_alt": "Pré-visualização do Story",
+    "download": "Baixar PNG",
+    "share_native": "Compartilhar",
+    "theme_label": "Tema",
+    "themes": {
+      "spotify": "Spotify Neon",
+      "cosmic": "Roxo Cósmico",
+      "sunset": "Pôr do Sol",
+      "minimal": "Minimalista"
+    },
+    "format_label": "Formato",
+    "block_label": "2º Bloco",
+    "block_songs": "Top Músicas",
+    "block_albums": "Top Álbuns",
+    "show_criteria": "Mostrar critérios no rodapé"
+  },
+  "search_stats": {
+    "placeholder": "Buscar artista, música ou podcast (mín. 2 letras)...",
+    "empty": "Nenhum stream encontrado para essa busca.",
+    "total_plays": "Total de Plays",
+    "total_time": "Tempo Ouvido",
+    "first_play": "Primeira vez",
+    "last_play": "Última vez"
+  },
+  "year_comparison": {
+    "title": "Comparação entre Anos",
+    "year_a": "Ano A",
+    "year_b": "Ano B",
+    "streams": "Streams",
+    "time": "Tempo Ouvido",
+    "artists": "Artistas Únicos",
+    "streak": "Maior Sequência",
+    "top_artist": "Artista #1",
+    "top_song": "Música #1"
   },
   "about": {
     "title": "Sobre o Projeto",
@@ -140,6 +227,7 @@
     }
   },
   "home": {
+    "demo_btn": "Testar com dados de exemplo",
     "hero": {
       "title": "Transforme seus dados em informação clara e acessível.",
       "subtitle": "Configure, analise e compartilhe apenas quando e com quem você quiser.",

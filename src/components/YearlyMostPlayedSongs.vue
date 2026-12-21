@@ -2,8 +2,9 @@
 import { computed } from 'vue';
 import type { TopSongs } from '@/types/DataManipulation';
 import { useI18n } from 'vue-i18n';
+import { formatDuration, formatNumber } from '@/utils/formatters';
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
 const props = defineProps<{
     dados: TopSongs[]
@@ -32,6 +33,10 @@ const menu = computed(() => props.dados.slice(1, 10));
                         <div class="info-container">
                             <h1 class="title">1. {{ topOne?.title }}</h1>
                             <h2 class="subtitle">{{ topOne?.artist }}</h2>
+                            <p class="top-meta">
+                              {{ formatNumber(topOne?.timesPlayed ?? 0, locale) }} {{ t('top_songs.plays_label') }}
+                              <template v-if="topOne?.msPlayed"> · {{ formatDuration(topOne.msPlayed) }}</template>
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -50,6 +55,10 @@ const menu = computed(() => props.dados.slice(1, 10));
                     <div class="card list-item" v-bind="itemProps">
                         <span class="rank">{{ idx + 2 }}.</span>
                         <span class="text">{{ song.title }} - {{ song.artist }}</span>
+                        <span class="item-meta">
+                          {{ formatNumber(song.timesPlayed, locale) }}x
+                          <template v-if="song.msPlayed"> · {{ formatDuration(song.msPlayed) }}</template>
+                        </span>
                     </div>
                 </template>
                 <span>{{ t('top_songs.count', { count: song.timesPlayed }) }}</span>
@@ -173,6 +182,13 @@ const menu = computed(() => props.dados.slice(1, 10));
             font-size: 1rem;
         }
     }
+
+    .top-meta {
+        margin: 12px 0 0;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #4ade80;
+    }
 }
 
 .others {
@@ -211,6 +227,13 @@ const menu = computed(() => props.dados.slice(1, 10));
             overflow: hidden;
             text-overflow: ellipsis;
             display: block; 
+        }
+
+        .item-meta {
+            font-size: 0.82rem;
+            color: $secondaryTypograhyColor;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
     }
 }

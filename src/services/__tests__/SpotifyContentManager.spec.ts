@@ -36,7 +36,8 @@ describe('SpotifyDataProcessor Service', () => {
       topArtistsQty,
       topSongsQtd,
       minStreamDuration,
-      timezone: userTimezone
+      timezone: userTimezone,
+      contentFilter: 'all',
     }
 
     const mockResult = { latestYear: '2023' }

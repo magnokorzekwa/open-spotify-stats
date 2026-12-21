@@ -13,6 +13,9 @@ vi.mock('vue-i18n', () => ({
   useI18n: () => ({
     t: (key: string) => key,
   }),
+  createI18n: () => ({
+    global: { t: (key: string) => key, locale: { value: 'pt' } },
+  }),
 }));
 
 vi.mock('vue3-apexcharts', () => ({
@@ -60,7 +63,7 @@ describe('YearHeatmap.vue', () => {
   it('renders correctly and calls data processing on mount', async () => {
     const wrapper = mountComponent();
     
-    expect(processCalendarData).toHaveBeenCalledWith(2023, mockStreams);
+    expect(processCalendarData).toHaveBeenCalledWith(2023, mockStreams, expect.any(String), undefined);
     expect(wrapper.find('.heatmap-wrapper').exists()).toBe(true);
     expect(wrapper.find('.apex-chart-mock').exists()).toBe(true);
   });
@@ -132,7 +135,7 @@ describe('YearHeatmap.vue', () => {
     await new Promise(resolve => setTimeout(resolve, 0));
 
     expect(processCalendarData).toHaveBeenCalledTimes(2);
-    expect(processCalendarData).toHaveBeenCalledWith(2024, mockStreams);
+    expect(processCalendarData).toHaveBeenCalledWith(2024, mockStreams, expect.any(String), undefined);
   });
 
   it('handles errors during data processing', async () => {

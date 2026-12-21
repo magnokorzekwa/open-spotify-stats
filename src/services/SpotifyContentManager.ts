@@ -1,16 +1,31 @@
 import type SpotifyModel from '@/models/SpotifyModel'
-import type { MostSkipped, TopArtist, TopSongs } from '@/types/DataManipulation'
+import type {
+  ContentFilter,
+  ListeningHabits,
+  MonthlyStat,
+  MostSkipped,
+  TopAlbum,
+  TopArtist,
+  TopPodcast,
+  TopSongs,
+  YearSummary,
+} from '@/types/DataManipulation'
 import SpotifyWorker from '@/workers/spotify.worker?worker'
 
 export type SpotifyWorkerResult = {
   actionsPerYear: [string, SpotifyModel[]][]
-  artistsMostListened: Record<string, TopArtist[]>,
-  songsMostListened: Record<string, TopSongs[]>,
-  latestYear: string,
-  mostSkipped: Record<string, MostSkipped>,
-  mostUsedPlatform: Record<string, string>,
-  listeningPeriod: Record<string, string>,
-  hoursMostListened: Record<string, number[]>,
+  artistsMostListened: Record<string, TopArtist[]>
+  songsMostListened: Record<string, TopSongs[]>
+  albumsMostListened: Record<string, TopAlbum[]>
+  podcastsMostListened: Record<string, TopPodcast[]>
+  latestYear: string
+  mostSkipped: Record<string, MostSkipped>
+  mostUsedPlatform: Record<string, string>
+  listeningPeriod: Record<string, string>
+  hoursMostListened: Record<string, number[]>
+  monthlyBreakdown: Record<string, MonthlyStat[]>
+  yearSummaries: Record<string, YearSummary>
+  listeningHabits: Record<string, ListeningHabits>
 }
 
 export function processSpotifyData(
@@ -19,6 +34,7 @@ export function processSpotifyData(
   topSongsQtd = 10,
   minStreamDuration: number,
   userTimezone: string,
+  contentFilter: ContentFilter = 'all',
 ): Promise<SpotifyWorkerResult> {
   return new Promise((resolve, reject) => {
     const worker = new SpotifyWorker()
@@ -28,7 +44,8 @@ export function processSpotifyData(
       topArtistsQty,
       topSongsQtd,
       minStreamDuration,
-      timezone: userTimezone
+      timezone: userTimezone,
+      contentFilter,
     })
 
     worker.onmessage = (event) => {
@@ -42,4 +59,3 @@ export function processSpotifyData(
     }
   })
 }
-

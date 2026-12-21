@@ -100,9 +100,9 @@ describe('YearMostPlayedArtist.vue', () => {
 
     expect(cards).toHaveLength(4)
 
-    expect(cards[0].text()).toBe('2. Artist 2')
-    expect(cards[1].text()).toBe('3. Artist 3')
-    expect(cards[3].text()).toBe('5. Artist 5')
+    expect(cards[0].find('h1').text()).toBe('2. Artist 2')
+    expect(cards[1].find('h1').text()).toBe('3. Artist 3')
+    expect(cards[3].find('h1').text()).toBe('5. Artist 5')
 
     const tooltips = othersSection.findAll('.tooltip-content')
     expect(tooltips[0].text()).toBe('top_artists.streams_count {"count":900}')
